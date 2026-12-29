@@ -67,6 +67,9 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    'memory-photos': MemoryPhoto;
+    comics: Comic;
+    videos: Video;
     posts: Post;
     media: Media;
     users: User;
@@ -77,6 +80,9 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    'memory-photos': MemoryPhotosSelect<false> | MemoryPhotosSelect<true>;
+    comics: ComicsSelect<false> | ComicsSelect<true>;
+    videos: VideosSelect<false> | VideosSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -89,8 +95,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'home-images': HomeImage;
+  };
+  globalsSelect: {
+    'home-images': HomeImagesSelect<false> | HomeImagesSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -118,6 +128,81 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * 拖曳左側把手可以調整順序。某個主題沒有照片時，首頁不會顯示那個主題。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "memory-photos".
+ */
+export interface MemoryPhoto {
+  id: number;
+  _order?: string | null;
+  chapter: 'events' | 'raids' | 'hangout';
+  caption: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * 拖曳左側把手可以調整順序。一篇都沒有時，首頁不會顯示這一區。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comics".
+ */
+export interface Comic {
+  id: number;
+  _order?: string | null;
+  title: string;
+  /**
+   * 給看不到圖的人聽的說明，可以不填，不填就用標題
+   */
+  alt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * 只收 mp4。拖曳左側把手可以調整播放順序。一支都沒有時，首頁不會顯示這一區。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  _order?: string | null;
+  caption: string;
+  /**
+   * 影片本身太大聲時調小，一般維持 100
+   */
+  volume: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -228,6 +313,18 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'memory-photos';
+        value: number | MemoryPhoto;
+      } | null)
+    | ({
+        relationTo: 'comics';
+        value: number | Comic;
+      } | null)
+    | ({
+        relationTo: 'videos';
+        value: number | Video;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: number | Post;
       } | null)
@@ -280,6 +377,66 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "memory-photos_select".
+ */
+export interface MemoryPhotosSelect<T extends boolean = true> {
+  _order?: T;
+  chapter?: T;
+  caption?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comics_select".
+ */
+export interface ComicsSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos_select".
+ */
+export interface VideosSelect<T extends boolean = true> {
+  _order?: T;
+  caption?: T;
+  volume?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -379,6 +536,41 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * 沒有放圖的區塊，首頁會自動隱藏。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-images".
+ */
+export interface HomeImage {
+  id: number;
+  /**
+   * 捲動時會橫向移動，建議用很寬的橫圖，例如 2048 × 768
+   */
+  ship?: (number | null) | Media;
+  /**
+   * 訪客用燈籠的光找人，建議用人多、偏暗的橫式合照
+   */
+  night?: (number | null) | Media;
+  /**
+   * 放在「來飛一圈吧」。沒有海報時只隱藏海報，招募方式照常顯示
+   */
+  poster?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-images_select".
+ */
+export interface HomeImagesSelect<T extends boolean = true> {
+  ship?: T;
+  night?: T;
+  poster?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

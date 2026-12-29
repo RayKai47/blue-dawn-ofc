@@ -1,11 +1,9 @@
-import { images } from "#/constants/home";
+import type { MemoryChapterInfo } from "../types/memory";
 
-import type { MemoryChapter } from "#/types/memory";
-
-// 回憶區的唯一資料來源（圖片本身仍登記在 constants/home.ts 的 images）：
-// - 新增照片：圖放進 public/，在 home.ts 的 images 登記，再到對應章節的 photos 加一筆
-// - 新增主題：在 MEMORY_CHAPTERS 加一個章節（photos 是空陣列時，這個主題不會顯示）
-export const MEMORY_CHAPTERS: MemoryChapter[] = [
+// 回憶區的主題與開場文字。照片在 Payload 後台的「回憶照片」管理。
+// 新增主題：在這裡加一個章節，後台的「主題」選單會自動多一個選項（沒有照片的主題不會顯示）。
+// id 會存進資料庫，已經有照片的主題不要改 id。
+export const MEMORY_CHAPTERS: MemoryChapterInfo[] = [
   {
     id: "events",
     title: "特別活動",
@@ -13,11 +11,6 @@ export const MEMORY_CHAPTERS: MemoryChapter[] = [
     intro: [
       "特別的日子，值得好好留下來。",
       "大家擠進同一個畫面的那一刻，就是紀念。",
-    ],
-    photos: [
-      { image: images.night2, caption: "擠一點才熱鬧，寵物也來了" },
-      { image: images.night1, caption: "夜市燈籠亮起來，大家排排站" },
-      { image: images.fireworks, caption: "煙火升空的那一刻，身邊有你們就夠了" },
     ],
   },
   {
@@ -28,12 +21,6 @@ export const MEMORY_CHAPTERS: MemoryChapter[] = [
       "有人扛、有人補、有人在後面喊加油。",
       "一起走到最後，才叫通關。",
     ],
-    photos: [
-      { image: images.drink4, caption: "闖關的路途上，一起準備、絕不孤單" },
-      { image: images.beCool, caption: "日常一起裝酷，也是必不可少的環節" },
-      { image: images.onBoard, caption: "可以哭鬧，也可以嘻笑，不論如何，但我們終聚一起" },
-      { image: images.dungeon, caption: "通關的之餘，也是要一起慶祝、分享成就與喜悅" },
-    ],
   },
   {
     id: "hangout",
@@ -42,13 +29,6 @@ export const MEMORY_CHAPTERS: MemoryChapter[] = [
     intro: [
       "營火旁、海邊、草地上。",
       "不趕路，慢慢聊，天都還在。",
-    ],
-    photos: [
-      { image: images.musicTime, caption: "只要有人彈起琴，隨時隨地都是音樂會" },
-      { image: images.headshots, caption: "四格大頭貼，每個人擺出自己愛好的姿勢" },
-      { image: images.funnyMoments, caption: "頭頂鮮魚的當下，聊天框只剩哈哈哈" },
-      { image: images.family1, caption: "晴朗的海邊，團聚一起慶祝一杯奶茶" },
-      { image: images.family2, caption: "天空很大，位置夠每個人" },
     ],
   },
 ];
@@ -62,4 +42,4 @@ export const MEMORY_WALL = {
   title: "回憶牆",
   en: "WALL",
   intro: ["所有照片一起慢慢流動。", "停在哪一張，都是一段故事。"],
-} satisfies Omit<MemoryChapter, "photos">;
+} satisfies MemoryChapterInfo;

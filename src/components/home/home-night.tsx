@@ -1,18 +1,22 @@
 import Image from "next/image";
 
-import { images } from "#/constants/home";
+import type { HomeImage } from "#/types/home";
 
-const HomeNight = () => {
+type HomeNightProps = {
+  image: HomeImage;
+};
+
+const HomeNight = ({ image }: HomeNightProps) => {
   return (
     <section className="pin night" id="night">
       <div className="stick" id="nightS">
         <Image
           id="nImg"
           sizes="100vw"
-          src={images.night3.src}
-          width={images.night3.width}
-          height={images.night3.height}
-          alt={images.night3.alt}
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={image.alt}
         />
         <div className="dim" />
         <div className="txt">

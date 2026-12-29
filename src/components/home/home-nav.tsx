@@ -4,7 +4,11 @@ import { images } from "#/constants/home";
 
 import { HomeMusicToggle } from "#/components/home/home-music-toggle";
 
-const HomeNav = () => {
+type HomeNavProps = {
+  hasMemories: boolean;
+};
+
+const HomeNav = ({ hasMemories }: HomeNavProps) => {
   const logo = images.logo;
 
   return (
@@ -20,7 +24,7 @@ const HomeNav = () => {
       </a>
       <div>
         <a href="#about">公會</a>
-        <a href="#memory">回憶</a>
+        {hasMemories && <a href="#memory">回憶</a>}
         <a href="#join">加入</a>
         <HomeMusicToggle />
       </div>

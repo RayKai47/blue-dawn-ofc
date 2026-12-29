@@ -14,7 +14,7 @@ import {
   CarouselPrevious,
 } from "#/components/ui/carousel";
 
-import type { JournalComic } from "#/constants/journal-comics";
+import type { JournalComic } from "#/types/home";
 
 type HomeComicsProps = {
   comics: JournalComic[];

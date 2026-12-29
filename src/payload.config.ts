@@ -7,9 +7,13 @@ import { zhTw } from "@payloadcms/translations/languages/zhTw";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
+import { Comics } from "./collections/Comics";
 import { Media } from "./collections/Media";
+import { MemoryPhotos } from "./collections/MemoryPhotos";
 import { Posts } from "./collections/Posts";
 import { Users } from "./collections/Users";
+import { Videos } from "./collections/Videos";
+import { HomeImages } from "./globals/HomeImages";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -24,7 +28,8 @@ export default buildConfig({
       titleSuffix: " · 蔚藍天際後台",
     },
   },
-  collections: [Posts, Media, Users],
+  collections: [MemoryPhotos, Comics, Videos, Posts, Media, Users],
+  globals: [HomeImages],
   editor: lexicalEditor(),
   // 後台介面使用繁體中文
   i18n: {

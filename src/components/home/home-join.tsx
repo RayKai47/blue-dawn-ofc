@@ -1,26 +1,34 @@
 import Image from "next/image";
 
-import { CONTACT_NOTE, RECRUIT_FORM_URL, images } from "#/constants/home";
+import { CONTACT_NOTE, RECRUIT_FORM_URL } from "#/constants/home";
 
-const HomeJoin = () => {
+import type { HomeImage } from "#/types/home";
+
+type HomeJoinProps = {
+  poster: HomeImage | null;
+};
+
+const HomeJoin = ({ poster }: HomeJoinProps) => {
   return (
     <section className="sec join" id="join">
       <h2 style={{ marginBottom: "1rem" }}>來飛一圈吧</h2>
       <p className="lead">伺服器：迪恩。輕鬆遊玩，溫馨愉快，在蔚藍天際與你相遇。</p>
-      <a
-        className="poster"
-        href={RECRUIT_FORM_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Image
-          sizes="1200px"
-          src={images.poster.src}
-          width={images.poster.width}
-          height={images.poster.height}
-          alt={images.poster.alt}
-        />
-      </a>
+      {poster && (
+        <a
+          className="poster"
+          href={RECRUIT_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Image
+            sizes="1200px"
+            src={poster.src}
+            width={poster.width}
+            height={poster.height}
+            alt={poster.alt}
+          />
+        </a>
+      )}
       <div className="ways">
         <article>
           <h3>直接申請加入公會</h3>

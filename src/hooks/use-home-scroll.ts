@@ -16,10 +16,11 @@ function useHomeScroll(rootRef: RefObject<HTMLDivElement | null>) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hero = query("#heroImg");
     const heroT = query("#heroT");
-    const nightImg = query("#nImg");
-    const shipImg = query("#shipImg");
+    // 後台沒放圖時，飛船與夜市這兩區不會出現
+    const nightImg = root.querySelector<HTMLElement>("#nImg");
+    const shipImg = root.querySelector<HTMLElement>("#shipImg");
     const bar = query("#bar");
-    const nightStage = query("#nightS");
+    const nightStage = root.querySelector<HTMLElement>("#nightS");
     const chars = [...root.querySelectorAll<HTMLElement>("#mani span")];
     const progress = (el: HTMLElement) => {
       const rect = el.getBoundingClientRect();
@@ -34,7 +35,6 @@ function useHomeScroll(rootRef: RefObject<HTMLDivElement | null>) {
       const vh = innerHeight;
       const max = document.documentElement.scrollHeight - vh;
       const heroScale = 1 + Math.min(y / vh, 1) * 0.12;
-      const shipShift = Math.max(0, shipImg.offsetWidth - innerWidth);
 
       bar.style.transform = `scaleX(${clamp(y / max)})`;
 
@@ -51,8 +51,13 @@ function useHomeScroll(rootRef: RefObject<HTMLDivElement | null>) {
         lastCount = count;
       }
 
-      shipImg.style.transform = `translateX(${-progress(query("#ship")) * shipShift}px)`;
-      nightImg.style.transform = `scale(${1.12 - progress(query("#night")) * 0.12})`;
+      if (shipImg) {
+        const shipShift = Math.max(0, shipImg.offsetWidth - innerWidth);
+
+        shipImg.style.transform = `translateX(${-progress(query("#ship")) * shipShift}px)`;
+      }
+
+      if (nightImg) nightImg.style.transform = `scale(${1.12 - progress(query("#night")) * 0.12})`;
     }
 
     function onScroll() {
@@ -66,6 +71,8 @@ function useHomeScroll(rootRef: RefObject<HTMLDivElement | null>) {
     }
 
     function onMove(event: PointerEvent) {
+      if (!nightStage) return;
+
       const rect = nightStage.getBoundingClientRect();
 
       nightStage.style.setProperty("--x", `${event.clientX - rect.left}px`);
@@ -82,14 +89,14 @@ function useHomeScroll(rootRef: RefObject<HTMLDivElement | null>) {
 
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", tick);
-    nightStage.addEventListener("pointermove", onMove);
+    nightStage?.addEventListener("pointermove", onMove);
     root.addEventListener("play", onPlay, true);
     tick();
 
     return () => {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", tick);
-      nightStage.removeEventListener("pointermove", onMove);
+      nightStage?.removeEventListener("pointermove", onMove);
       root.removeEventListener("play", onPlay, true);
     };
   }, [rootRef]);

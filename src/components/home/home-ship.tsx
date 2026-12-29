@@ -1,18 +1,22 @@
 import Image from "next/image";
 
-import { images } from "#/constants/home";
+import type { HomeImage } from "#/types/home";
 
-const HomeShip = () => {
+type HomeShipProps = {
+  image: HomeImage;
+};
+
+const HomeShip = ({ image }: HomeShipProps) => {
   return (
     <section className="pin ship" id="ship">
       <div className="stick">
         <Image
           id="shipImg"
           sizes="300vh"
-          src={images.ship.src}
-          width={images.ship.width}
-          height={images.ship.height}
-          alt={images.ship.alt}
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={image.alt}
         />
         <div className="txt">
           <h2>準備出發</h2>

@@ -14,7 +14,7 @@ import {
   type CarouselApi,
 } from "#/components/ui/carousel";
 
-import type { HomeVideo } from "#/constants/home";
+import type { HomeVideo } from "#/types/home";
 
 type HomeVideosProps = {
   videos: HomeVideo[];
